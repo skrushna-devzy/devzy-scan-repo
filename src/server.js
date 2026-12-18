@@ -6,6 +6,7 @@ const { getUserById } = require('./db');
 const { runUserCommand } = require('./shell');
 const { renderProfileHtml } = require('./xss');
 const usersRouter = require('./routes/users');
+const auditRouter = require('./routes/audit');
 
 const app = express();
 app.use(express.json());
@@ -34,6 +35,7 @@ app.post('/admin/run', (req, res) => {
 });
 
 app.use('/api', usersRouter);
+app.use('/api/audit', auditRouter);
 
 app.listen(3000, () => {
   console.log('devzy-scan-repo listening on :3000');
